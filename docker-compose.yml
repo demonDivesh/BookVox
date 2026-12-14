@@ -1,0 +1,18 @@
+# docker compose up --build   ->   http://localhost:8000
+services:
+  bookvox:
+    build: .
+    image: bookvox-ai:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - bookvox-data:/data            # uploaded PDFs + SQLite database survive restarts
+    env_file:
+      - path: ./backend/.env          # optional: AI / TTS keys (see backend/.env.example)
+        required: false
+    environment:
+      BOOKVOX_DATA_DIR: /data
+    restart: unless-stopped
+
+volumes:
+  bookvox-data:
